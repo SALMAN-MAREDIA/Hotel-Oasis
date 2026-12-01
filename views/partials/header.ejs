@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Hotel Oasis - Premium hotel in the heart of Mumbai City. Book luxurious rooms with modern amenities.' %>">
+  <title><%= title %></title>
+  
+  <% if (typeof SITE_URL !== 'undefined' && typeof originalUrl !== 'undefined') { %>
+  <!-- Canonical URL -->
+  <link rel="canonical" href="<%= SITE_URL %><%= originalUrl %>">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<%= SITE_URL %><%= originalUrl %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= typeof description !== 'undefined' ? description : 'Hotel Oasis - Premium hotel in the heart of Mumbai City.' %>">
+  <meta property="og:image" content="<%= SITE_URL %>/images/reception.jpg">
+  <% } %>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js-enabled');</script>
+  <link href="/css/style.css?v=1.2" rel="stylesheet">
+  <% if (typeof turnstileSiteKey !== 'undefined' && turnstileSiteKey) { %>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <% } %>
+</head>
+<body>
+  <%- include('./navbar') %>
+
+  <% if (typeof successMessages !== 'undefined' && successMessages.length > 0) { %>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        Swal.fire({
+          icon: 'success',
+          title: 'Success!',
+          html: `<%= successMessages.join('<br>') %>`,
+          confirmButtonColor: '#c8a96e',
+          timer: 5000,
+          timerProgressBar: true
+        });
+
+        // Clean up URL to prevent showing popup again on refresh
+        const url = new URL(window.location);
+        if (url.searchParams.has('successMsg')) {
+          url.searchParams.delete('successMsg');
+          window.history.replaceState({}, document.title, url.toString().replace(/\?$/, ''));
+        }
+      });
+    </script>
+  <% } %>
+  <% if (typeof errorMessages !== 'undefined' && errorMessages.length > 0) { %>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        Swal.fire({
+          icon: 'error',
+          title: 'Oops...',
+          html: `<%= errorMessages.join('<br>') %>`,
+          confirmButtonColor: '#c8a96e'
+        });
+
+        // Clean up URL to prevent showing popup again on refresh
+        const url = new URL(window.location);
+        if (url.searchParams.has('errorMsg')) {
+          url.searchParams.delete('errorMsg');
+          window.history.replaceState({}, document.title, url.toString().replace(/\?$/, ''));
+        }
+      });
+    </script>
+  <% } %>

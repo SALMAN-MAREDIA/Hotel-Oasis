@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /booking/
+Sitemap: https://www.hoteloasisindia.in/sitemap.xml
